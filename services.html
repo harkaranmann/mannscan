@@ -43,34 +43,37 @@
   <script src="js/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container nav">
-      <div class="brand" role="link" tabindex="0" onclick="window.location.href='index.html'">
-        <img src="images/glass 3d logo mannscan no bg.png" alt="Mann Scanning Centre logo" />
+      <a class="brand" href="index.html">
+        <img src="images/glass 3d logo mannscan no bg.png" alt="" />
         <span class="brand-name">Mann Scanning Centre<small>Diagnostic Imaging</small></span>
-      </div>
-      <nav class="nav-links" aria-label="Primary">
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="services.html" class="active">Services</a>
+        <a href="services.html" class="active" aria-current="page">Services</a>
         <a href="fellowship.html">Fellowship</a>
         <a href="contact.html">Contact</a>
         <a href="https://harkaranmann.mannscan.in/">Dr. Harkaran</a>
         <a href="https://viewer.mannscan.in/viewer/" target="_blank" rel="noopener" title="AnubiS image viewer – staff login">Staff viewer</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Dark mode" aria-pressed="true" title="Toggle theme">
           <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="theme-icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
         <a href="contact.html" class="btn btn--primary nav-cta">Book a scan</a>
-        <button class="nav-toggle" onclick="toggleNav()" aria-label="Open menu">
+        <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <section class="page-hero">
     <div class="hero__bg"></div>
@@ -89,11 +92,11 @@
         <div class="svc-detail__media"><img src="images/mri - nobg.png" alt="GE Signa Explorer 1.5T MRI scanner" loading="lazy" /><video class="lazy-video" muted loop playsinline preload="none" data-src="videos/mri.mp4" poster="videos/mri.jpg" aria-hidden="true"></video></div>
         <div>
           <span class="kicker">GE Signa Explorer 1.5T &middot; with breast coil</span>
-          <h3>Magnetic Resonance Imaging</h3>
+          <h2>Magnetic Resonance Imaging</h2>
           <p>MRI uses powerful magnetic fields and radio waves to create highly detailed images of organs, soft tissues and bones — without ionising radiation, making it exceptionally safe for repeated imaging.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Clinical applications</h5><ul><li>Brain &amp; spinal cord</li><li>Joints (knee, shoulder, hip)</li><li>Abdominal organs</li><li>Breast imaging</li><li>Cardiac MRI</li><li>MR angiography</li></ul></div>
-            <div class="subcard"><h5>Preparation</h5><ul><li>Usually no dietary restrictions</li><li>Fasting may be needed for abdomen</li><li>Remove all metal objects</li><li>Inform staff of implants / pacemakers</li><li>Arrive 30 minutes early</li></ul></div>
+            <div class="subcard"><h3>Clinical applications</h3><ul><li>Brain &amp; spinal cord</li><li>Joints (knee, shoulder, hip)</li><li>Abdominal organs</li><li>Breast imaging</li><li>Cardiac MRI</li><li>MR angiography</li></ul></div>
+            <div class="subcard"><h3>Preparation</h3><ul><li>Usually no dietary restrictions</li><li>Fasting may be needed for abdomen</li><li>Remove all metal objects</li><li>Inform staff of implants / pacemakers</li><li>Arrive 30 minutes early</li></ul></div>
           </div>
         </div>
       </article>
@@ -103,11 +106,11 @@
         <div class="svc-detail__media"><img src="images/ct - nobg.png" alt="GE Brivo 365 CT scanner" loading="lazy" /><video class="lazy-video" muted loop playsinline preload="none" data-src="videos/ct.mp4" poster="videos/ct.jpg" aria-hidden="true"></video></div>
         <div>
           <span class="kicker">GE Brivo 365 &middot; 64–128 slice</span>
-          <h3>Computed Tomography</h3>
+          <h2>Computed Tomography</h2>
           <p>Our multi-slice CT scanner provides rapid, detailed cross-sectional imaging with exceptional clarity — ideal for emergencies, trauma and comprehensive diagnostic assessment, with advanced dose-reduction technology.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Diagnostic capabilities</h5><ul><li>Emergency &amp; trauma</li><li>Chest &amp; lung evaluation</li><li>Abdominal organ imaging</li><li>Brain &amp; neurological studies</li><li>CT angiography</li><li>Cancer staging</li></ul></div>
-            <div class="subcard"><h5>Preparation</h5><ul><li>4–6 hr fasting for contrast studies</li><li>Report allergies &amp; kidney issues</li><li>Remove metal jewellery</li><li>Kidney function test if contrast needed</li><li>Comfortable, loose clothing</li></ul></div>
+            <div class="subcard"><h3>Diagnostic capabilities</h3><ul><li>Emergency &amp; trauma</li><li>Chest &amp; lung evaluation</li><li>Abdominal organ imaging</li><li>Brain &amp; neurological studies</li><li>CT angiography</li><li>Cancer staging</li></ul></div>
+            <div class="subcard"><h3>Preparation</h3><ul><li>4–6 hr fasting for contrast studies</li><li>Report allergies &amp; kidney issues</li><li>Remove metal jewellery</li><li>Kidney function test if contrast needed</li><li>Comfortable, loose clothing</li></ul></div>
           </div>
         </div>
       </article>
@@ -117,14 +120,14 @@
         <div class="svc-detail__media"><img src="images/voluson - nobg.png" alt="GE Voluson ultrasound system" loading="lazy" /><video class="lazy-video" muted loop playsinline preload="none" data-src="videos/ultrasound.mp4" poster="videos/ultrasound.jpg" aria-hidden="true"></video></div>
         <div>
           <span class="kicker">GE Voluson Expert 22 / E10 / S8</span>
-          <h3>Ultrasound &amp; Doppler</h3>
+          <h2>Ultrasound &amp; Doppler</h2>
           <p>Our premium ultrasound fleet is led by the GE Voluson Expert 22 with AI-powered imaging, alongside the E10 and S8 — delivering exceptional real-time, high-resolution imaging for pregnancy monitoring, organ evaluation and advanced vascular studies.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Examination types</h5><ul><li>Obstetric &amp; fetal monitoring</li><li>Gynaecological studies</li><li>Abdominal assessment</li><li>Thyroid &amp; neck</li><li>Vascular Doppler</li><li>Musculoskeletal &amp; paediatric</li></ul></div>
-            <div class="subcard"><h5>Advanced features</h5><ul><li>5D HDlive technology</li><li>AI-assisted measurements</li><li>Elastography</li><li>Contrast-enhanced studies</li><li>3D/4D real-time rendering</li><li>Doppler flow analysis</li></ul></div>
+            <div class="subcard"><h3>Examination types</h3><ul><li>Obstetric &amp; fetal monitoring</li><li>Gynaecological studies</li><li>Abdominal assessment</li><li>Thyroid &amp; neck</li><li>Vascular Doppler</li><li>Musculoskeletal &amp; paediatric</li></ul></div>
+            <div class="subcard"><h3>Advanced features</h3><ul><li>5D HDlive technology</li><li>AI-assisted measurements</li><li>Elastography</li><li>Contrast-enhanced studies</li><li>3D/4D real-time rendering</li><li>Doppler flow analysis</li></ul></div>
           </div>
           <div class="subgrid" style="grid-template-columns:1fr;">
-            <div class="subcard"><h5>Specialised maternal–fetal services</h5><ul><li><strong>First trimester screening</strong> — NT scan, dating, viability</li><li><strong>Anomaly scan</strong> — detailed anatomy at 18–22 weeks</li><li><strong>Growth monitoring</strong> — biometry, weight estimation, well-being</li><li><strong>Fetal echocardiography</strong> — specialised cardiac imaging</li></ul></div>
+            <div class="subcard"><h3>Specialised maternal–fetal services</h3><ul><li><strong>First trimester screening</strong> — NT scan, dating, viability</li><li><strong>Anomaly scan</strong> — detailed anatomy at 18–22 weeks</li><li><strong>Growth monitoring</strong> — biometry, weight estimation, well-being</li><li><strong>Fetal echocardiography</strong> — specialised cardiac imaging</li></ul></div>
           </div>
         </div>
       </article>
@@ -134,11 +137,11 @@
         <div class="svc-detail__media"><img src="images/mammography - nobg.png" alt="Digital mammography system" loading="lazy" /><video class="lazy-video" muted loop playsinline preload="none" data-src="videos/mammography.mp4" poster="videos/mammography.jpg" aria-hidden="true"></video></div>
         <div>
           <span class="kicker">Full-field digital &middot; with tomosynthesis</span>
-          <h3>Digital Mammography &amp; X-Ray</h3>
+          <h2>Digital Mammography &amp; X-Ray</h2>
           <p>Full-field digital mammography with tomosynthesis for early breast cancer detection. Low-dose radiation with auto-optimised compression for enhanced comfort and superior image quality, alongside digital radiography.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Applications</h5><ul><li>Annual breast screening</li><li>Diagnostic mammography</li><li>Breast biopsy guidance</li><li>High-risk monitoring</li><li>Digital chest X-rays</li><li>Bone &amp; joint X-rays</li></ul></div>
-            <div class="subcard"><h5>Preparation</h5><ul><li>No deodorant or powder beforehand</li><li>Remove all metal jewellery</li><li>Two-piece clothing recommended</li><li>Schedule after menstrual period</li><li>Bring previous reports</li></ul></div>
+            <div class="subcard"><h3>Applications</h3><ul><li>Annual breast screening</li><li>Diagnostic mammography</li><li>Breast biopsy guidance</li><li>High-risk monitoring</li><li>Digital chest X-rays</li><li>Bone &amp; joint X-rays</li></ul></div>
+            <div class="subcard"><h3>Preparation</h3><ul><li>No deodorant or powder beforehand</li><li>Remove all metal jewellery</li><li>Two-piece clothing recommended</li><li>Schedule after menstrual period</li><li>Bring previous reports</li></ul></div>
           </div>
         </div>
       </article>
@@ -148,11 +151,11 @@
         <div class="svc-detail__media"><img src="images/dexa - nobg.png" alt="DEXA bone density scanner" loading="lazy" /><video class="lazy-video" muted loop playsinline preload="none" data-src="videos/dexa.mp4" poster="videos/dexa.jpg" aria-hidden="true"></video></div>
         <div>
           <span class="kicker">Dual-energy X-ray absorptiometry</span>
-          <h3>DEXA — Bone &amp; Body Composition</h3>
+          <h2>DEXA — Bone &amp; Body Composition</h2>
           <p>Precise osteoporosis screening and bone-health assessment following WHO-standard guidelines, with low-dose radiation for accurate mineral-density measurement, fracture-risk and body-composition analysis.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Clinical uses</h5><ul><li>Osteoporosis screening</li><li>Fracture-risk assessment</li><li>Body composition analysis</li><li>Postmenopausal monitoring</li><li>Steroid therapy monitoring</li><li>Metabolic bone disease</li></ul></div>
-            <div class="subcard"><h5>Preparation</h5><ul><li>No calcium supplements 24 hrs before</li><li>Light, comfortable clothing</li><li>Remove metal objects</li><li>5–30 minute scan</li><li>No dietary restrictions</li></ul></div>
+            <div class="subcard"><h3>Clinical uses</h3><ul><li>Osteoporosis screening</li><li>Fracture-risk assessment</li><li>Body composition analysis</li><li>Postmenopausal monitoring</li><li>Steroid therapy monitoring</li><li>Metabolic bone disease</li></ul></div>
+            <div class="subcard"><h3>Preparation</h3><ul><li>No calcium supplements 24 hrs before</li><li>Light, comfortable clothing</li><li>Remove metal objects</li><li>5–30 minute scan</li><li>No dietary restrictions</li></ul></div>
           </div>
         </div>
       </article>
@@ -162,11 +165,11 @@
         <div class="svc-detail__media"><img src="images/rs85 - nobg.png" alt="Samsung RS85 premium ultrasound" loading="lazy" /></div>
         <div>
           <span class="kicker">AI-enhanced vascular &amp; organ imaging</span>
-          <h3>Samsung RS85 Premium Ultrasound</h3>
+          <h2>Samsung RS85 Premium Ultrasound</h2>
           <p>A premium ultrasound system with artificial-intelligence enhancement, 3D/4D capabilities and elastography — offering superior resolution for vascular Doppler and comprehensive organ evaluation.</p>
           <div class="subgrid">
-            <div class="subcard"><h5>Applications</h5><ul><li>Vascular Doppler studies</li><li>Abdominal assessment</li><li>Musculoskeletal imaging</li><li>Sports medicine</li><li>Elastography</li></ul></div>
-            <div class="subcard"><h5>Preparation</h5><ul><li>Fasting as advised</li><li>Full bladder for certain studies</li><li>Comfortable clothing</li><li>Bring medication list</li></ul></div>
+            <div class="subcard"><h3>Applications</h3><ul><li>Vascular Doppler studies</li><li>Abdominal assessment</li><li>Musculoskeletal imaging</li><li>Sports medicine</li><li>Elastography</li></ul></div>
+            <div class="subcard"><h3>Preparation</h3><ul><li>Fasting as advised</li><li>Full bladder for certain studies</li><li>Comfortable clothing</li><li>Bring medication list</li></ul></div>
           </div>
         </div>
       </article>
@@ -224,19 +227,25 @@
     </div>
   </section>
 
+  <a href="contact.html" class="fab" aria-label="Book a scan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Book a scan</span>
+  </a>
+  </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="images/glass 3d logo mannscan no bg.png" alt="Mann Scanning Centre logo" />
+            <img src="images/glass 3d logo mannscan no bg.png" alt="" />
             <span>Mann Scanning Centre</span>
           </div>
           <p>NABH-accredited diagnostic imaging in the heart of Jalandhar — precision, care and excellence in every scan.</p>
           <p class="footer-tagline">Precision &middot; Care &middot; Excellence</p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2>Explore</h2>
           <ul class="footer-links">
             <li><a href="about.html">About us</a></li>
             <li><a href="services.html">Services</a></li>
@@ -247,7 +256,7 @@
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2>Services</h2>
           <ul class="footer-links">
             <li><a href="services.html">MRI &amp; Whole-body MRI</a></li>
             <li><a href="services.html">CT scanning</a></li>
@@ -257,7 +266,7 @@
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2>Contact</h2>
           <ul class="footer-contact">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 201 Gujral Nagar, Jalandhar, Punjab 144002</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:+911814695500">0181-4695500</a></li>
@@ -272,11 +281,6 @@
       </div>
     </div>
   </footer>
-
-  <a href="contact.html" class="fab" aria-label="Book a scan">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    <span>Book a scan</span>
-  </a>
 
 </body>
 </html>

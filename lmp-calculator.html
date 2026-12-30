@@ -40,14 +40,15 @@
   <script src="js/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container nav">
-      <div class="brand" role="link" tabindex="0" onclick="window.location.href='index.html'">
-        <img src="images/glass 3d logo mannscan no bg.png" alt="Mann Scanning Centre logo" />
+      <a class="brand" href="index.html">
+        <img src="images/glass 3d logo mannscan no bg.png" alt="" />
         <span class="brand-name">Mann Scanning Centre<small>Diagnostic Imaging</small></span>
-      </div>
-      <nav class="nav-links" aria-label="Primary">
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
@@ -57,17 +58,19 @@
         <a href="https://viewer.mannscan.in/viewer/" target="_blank" rel="noopener" title="AnubiS image viewer – staff login">Staff viewer</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Dark mode" aria-pressed="true" title="Toggle theme">
           <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="theme-icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
         <a href="contact.html" class="btn btn--primary nav-cta">Book a scan</a>
-        <button class="nav-toggle" onclick="toggleNav()" aria-label="Open menu">
+        <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
   </header>
+
+  <main id="main" tabindex="-1">
 
   <section class="page-hero">
     <div class="hero__bg"></div>
@@ -81,16 +84,18 @@
   <section class="section section--tight">
     <div class="container">
       <div class="form-card calc-card reveal">
-        <h3 style="font-size:1.4rem; margin-bottom:6px;">Enter your LMP date</h3>
+        <h2 style="font-size:1.4rem; margin-bottom:6px;">Enter your LMP date</h2>
         <p style="font-size:.96rem; margin-bottom:22px;">The first day of your last menstrual period.</p>
         <div class="form-group">
           <label for="lmpDate">Last menstrual period (LMP)</label>
-          <input type="date" id="lmpDate" required />
+          <input type="date" id="lmpDate" required aria-describedby="lmpError" />
+          <p id="lmpError" class="form-error" role="alert"></p>
         </div>
-        <button class="btn btn--primary btn--block" onclick="calculateDates()">Calculate pregnancy timeline</button>
+        <noscript><p class="form-error">This calculator needs JavaScript. Please call 0181-4695500 for help with your dates.</p></noscript>
+        <button type="button" class="btn btn--primary btn--block" onclick="calculateDates()">Calculate pregnancy timeline</button>
 
-        <div id="results" class="calc-result">
-          <h4 style="font-size:1.2rem; margin-bottom:14px;">Your pregnancy timeline</h4>
+        <div id="results" class="calc-result" tabindex="-1">
+          <h3 style="font-size:1.2rem; margin-bottom:14px;">Your pregnancy timeline</h3>
           <div class="calc-row"><span class="k">Estimated conception date</span><span class="v" id="conceptionDate">—</span></div>
           <div class="calc-row"><span class="k">Current gestational age</span><span class="v" id="gestationalAge">—</span></div>
           <div class="calc-row"><span class="k">Expected due date</span><span class="v" id="dueDate">—</span></div>
@@ -101,9 +106,9 @@
 
       <div class="grid grid--2 reveal" style="max-width:980px; margin:28px auto 0; gap:24px;">
         <div class="panel">
-          <h3 style="font-size:1.3rem;">About LMP dating</h3>
+          <h2 style="font-size:1.3rem;">About LMP dating</h2>
           <p style="font-size:.98rem;">The Last Menstrual Period method is the most common way to calculate pregnancy dates, using the standard 280-day (40-week) pregnancy length from the first day of your last period.</p>
-          <h4 style="font-family:var(--font-sans); font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-3); margin:18px 0 12px;">Important notes</h4>
+          <h3 style="font-family:var(--font-sans); font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-3); margin:18px 0 12px;">Important notes</h3>
           <ul class="checklist" style="gap:9px;">
             <li>Estimates assume a regular 28-day cycle.</li>
             <li>Individual pregnancy lengths may vary.</li>
@@ -112,7 +117,7 @@
           </ul>
         </div>
         <div class="panel">
-          <h3 style="font-size:1.3rem;">Recommended scans</h3>
+          <h2 style="font-size:1.3rem;">Recommended scans</h2>
           <ul class="checklist" style="gap:12px;">
             <li><strong>6–8 weeks</strong> — early pregnancy viability scan</li>
             <li><strong>11–14 weeks</strong> — NT scan (nuchal translucency)</li>
@@ -125,6 +130,12 @@
     </div>
   </section>
 
+  <a href="contact.html" class="fab" aria-label="Book a scan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Book a scan</span>
+  </a>
+  </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="margin-top:0; border-top:none; justify-content:center; text-align:center;">
@@ -133,20 +144,21 @@
     </div>
   </footer>
 
-  <a href="contact.html" class="fab" aria-label="Book a scan">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    <span>Book a scan</span>
-  </a>
-
   <script>
     function parseDate(value) { var p = value.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+    function showError(input, message) {
+      document.getElementById('lmpError').textContent = message;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (message) { document.getElementById('results').classList.remove('show'); input.focus(); }
+    }
     function calculateDates() {
       var input = document.getElementById('lmpDate');
       var results = document.getElementById('results');
-      if (!input.value) { alert('Please enter your LMP date'); return; }
+      if (!input.value) { showError(input, 'Please enter your LMP date.'); return; }
       var lmp = parseDate(input.value);
       var today = new Date(); today.setHours(0,0,0,0);
-      if (lmp > today) { alert('LMP date cannot be in the future.'); return; }
+      if (lmp > today) { showError(input, 'LMP date cannot be in the future.'); return; }
+      showError(input, '');
       var conception = new Date(lmp); conception.setDate(conception.getDate() + 14);
       var due = new Date(lmp); due.setDate(due.getDate() + 280);
       var daysDiff = Math.floor((today - lmp) / 86400000);
@@ -160,7 +172,8 @@
       document.getElementById('trimester').textContent = trimester;
       document.getElementById('weeksLeft').textContent = weeksLeft > 0 ? (weeksLeft + ' weeks') : 'Past due date';
       results.classList.add('show');
-      results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      results.focus({ preventScroll: true });
+      results.scrollIntoView({ block: 'nearest' });
     }
     document.addEventListener('DOMContentLoaded', function () {
       var input = document.getElementById('lmpDate');
